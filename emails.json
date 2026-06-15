@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "from": "Presidencia de la República <presidencia@presidencia.gob>",
+    "to": "diputado1@congreso.gob",
+    "subject": "Convocatoria sesión extraordinaria",
+    "body": "Estimado congresista,\n\nSe convoca a sesión extraordinaria del pleno del Congreso para el día lunes 16 de junio de 2026 a las 10:00 horas en el Hemiciclo Principal.\n\nLos puntos de agenda serán circulados con 24 horas de anticipación.\n\nAtentamente,\nSecretaría General de la Presidencia",
+    "date": "2026-06-15T09:30",
+    "folder": "inbox",
+    "read": false,
+    "attachments": []
+  },
+  {
+    "id": 2,
+    "from": "Comisión de Hacienda <hacienda@congreso.gob>",
+    "to": "diputado1@congreso.gob",
+    "subject": "Dictamen del presupuesto nacional 2027",
+    "body": "Distinguido colega,\n\nAdjunto el dictamen aprobado en Comisión para el presupuesto 2027. Se solicita su voto en el pleno del próximo jueves.\n\nQuedo a sus órdenes,\nPresidente de la Comisión de Hacienda",
+    "date": "2026-06-14T14:15",
+    "folder": "inbox",
+    "read": true,
+    "attachments": [
+      {
+        "name": "sello-presupuesto-2027.svg",
+        "type": "image/svg+xml",
+        "size": 1283,
+        "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjEwIiB2aWV3Qm94PSIwIDAgMzIwIDIxMCI+CiAgPHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMTAiIGZpbGw9IiNmOGY1ZWUiIHJ4PSI2Ii8+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI5IiBmaWxsPSIjMGQyMjQ3IiByeD0iNiIvPgogIDxyZWN0IHg9IjAiIHk9IjIwMSIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI5IiBmaWxsPSIjMGQyMjQ3IiByeD0iNiIvPgoKICA8IS0tIHNlYWwgcmluZ3MgLS0+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iNzgiIHI9IjQyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZDIyNDciIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iNzgiIHI9IjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOTk3M2EiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iNzgiIHI9IjI0IiBmaWxsPSIjMGQyMjQ3Ii8+CgogIDwhLS0gQ1IgbW9ub2dyYW0gLS0+CiAgPHRleHQgeD0iMTYwIiB5PSI4NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2M5OTczYSIKICAgICAgICBmb250LXNpemU9IjE4IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj5DUjwvdGV4dD4KCiAgPCEtLSB0aXRsZSAtLT4KICA8dGV4dCB4PSIxNjAiIHk9IjE0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzBkMjI0NyIKICAgICAgICBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxldHRlci1zcGFjaW5nPSIxIj4KICAgIFBSRVNVUFVFU1RPIE5BQ0lPTkFMIDIwMjcKICA8L3RleHQ+CgogIDxsaW5lIHgxPSI0MCIgeTE9IjE1MiIgeDI9IjI4MCIgeTI9IjE1MiIgc3Ryb2tlPSIjYzk5NzNhIiBzdHJva2Utd2lkdGg9IjEiLz4KCiAgPHRleHQgeD0iMTYwIiB5PSIxNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM1NTUiCiAgICAgICAgZm9udC1zaXplPSIxMCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPgogICAgRGljdGFtZW4gYXByb2JhZG8g4oCUIENvbWlzacOzbiBkZSBIYWNpZW5kYQogIDwvdGV4dD4KICA8dGV4dCB4PSIxNjAiIHk9IjE4NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzg4OCIKICAgICAgICBmb250LXNpemU9IjkiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj4KICAgIDE0IGRlIGp1bmlvIGRlIDIwMjYKICA8L3RleHQ+Cjwvc3ZnPgo="
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "from": "Bancada Unidad Nacional <bancada@unidadnacional.org>",
+    "to": "diputado1@congreso.gob",
+    "subject": "Reunión de bancada – mañana 7am",
+    "body": "Compañeros legisladores,\n\nCitamos a reunión de bancada mañana lunes 16 de junio a las 07:00 en la sala de reuniones del bloque, piso 4 edificio A.\n\nAsistencia obligatoria.",
+    "date": "2026-06-14T19:00",
+    "folder": "important",
+    "read": false,
+    "attachments": []
+  }
+]
