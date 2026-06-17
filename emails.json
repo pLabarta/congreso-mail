@@ -1,21 +1,21 @@
 [
   {
     "id": 1,
-    "from": "Presidencia de la República <presidencia@presidencia.gob>",
-    "to": "diputado1@congreso.gob",
-    "subject": "Convocatoria sesión extraordinaria",
-    "body": "Estimado congresista,\n\nSe convoca a sesión extraordinaria del pleno del Congreso para el día lunes 16 de junio de 2026 a las 10:00 horas en el Hemiciclo Principal.\n\nLos puntos de agenda serán circulados con 24 horas de anticipación.\n\nAtentamente,\nSecretaría General de la Presidencia",
+    "from": "Presidencia de la República <presidencia@congreso.gob>",
+    "to": "José Luis Exis <jlexis@congreso.gob>",
+    "subject": "Convocatoria a sesión extraordinaria",
+    "body": "Estimado diputado,\n\nSe convoca a sesión extraordinaria del recinto del Congreso para el día lunes 16 de junio de 2026 a las 10:00 horas en el Recinto de Sesiones.\n\nLos puntos del temario van a ser enviados con 24 horas de anticipación.\n\nSaludos cordiales,\nSecretaría General de la Presidencia",
     "date": "2026-06-15T09:30",
     "folder": "inbox",
-    "read": false,
+    "read": true,
     "attachments": []
   },
   {
     "id": 2,
     "from": "Comisión de Hacienda <hacienda@congreso.gob>",
-    "to": "diputado1@congreso.gob",
+    "to": "José Luis Exis <jlexis@congreso.gob>",
     "subject": "Dictamen del presupuesto nacional 2027",
-    "body": "Distinguido colega,\n\nAdjunto el dictamen aprobado en Comisión para el presupuesto 2027. Se solicita su voto en el pleno del próximo jueves.\n\nQuedo a sus órdenes,\nPresidente de la Comisión de Hacienda",
+    "body": "Estimado colega,\n\nTe adjunto el dictamen aprobado en Comisión para el presupuesto 2027. Te pedimos tu voto en el recinto el próximo jueves.\n\nCualquier cosa, quedo a tu disposición.\n\nUn abrazo,\nPresidente de la Comisión de Hacienda",
     "date": "2026-06-14T14:15",
     "folder": "inbox",
     "read": true,
@@ -30,13 +30,13 @@
   },
   {
     "id": 3,
-    "from": "Bancada Unidad Nacional <bancada@unidadnacional.org>",
-    "to": "diputado1@congreso.gob",
-    "subject": "Reunión de bancada – mañana 7am",
-    "body": "Compañeros legisladores,\n\nCitamos a reunión de bancada mañana lunes 16 de junio a las 07:00 en la sala de reuniones del bloque, piso 4 edificio A.\n\nAsistencia obligatoria.",
+    "from": "Bloque Unidad Nacional <bancada@congreso.gob>",
+    "to": "José Luis Exis <jlexis@congreso.gob>",
+    "subject": "Reunión de bloque – mañana 7am",
+    "body": "Che, compañeros legisladores,\n\nLos citamos a reunión de bloque mañana lunes 16 de junio a las 07:00 en la sala de reuniones del bloque, piso 4 edificio A.\n\nLa asistencia es obligatoria, no falten.",
     "date": "2026-06-14T19:00",
     "folder": "important",
-    "read": false,
+    "read": true,
     "attachments": []
   }
 ]

@@ -422,6 +422,78 @@
       color: var(--muted);
     }
 
+    /* ── COUNTDOWN WIDGET ── */
+    #countdown-widget {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      background: #fff;
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 20px 28px 18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.28);
+      text-align: center;
+      z-index: 998;
+      min-width: 230px;
+    }
+
+    #countdown-widget .cd-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    #countdown-widget .cd-time {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #countdown-widget .cd-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    #countdown-widget .cd-dismiss {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 16px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #countdown-widget .cd-dismiss:hover { color: var(--red); }
+
+    #countdown-widget.expired {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    #countdown-widget.expired .cd-label,
+    #countdown-widget.expired .cd-time,
+    #countdown-widget.expired .cd-sub,
+    #countdown-widget.expired .cd-dismiss { color: #fff; }
+
+    #countdown-widget.success {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    #countdown-widget.success .cd-label,
+    #countdown-widget.success .cd-time,
+    #countdown-widget.success .cd-sub,
+    #countdown-widget.success .cd-dismiss { color: #fff; }
+
     .detail-body {
       flex: 1;
       overflow-y: auto;
@@ -938,7 +1010,13 @@
         </div>
         <div>
           <label>Para (destinatario)</label>
-          <input type="text" id="f-to" placeholder="destinatario@dominio.com" />
+          <input type="text" id="f-to" list="recipient-list" placeholder="destinatario@congreso.gob" />
+          <datalist id="recipient-list">
+            <option value="asesoria@congreso.gob"></option>
+            <option value="presidencia@congreso.gob"></option>
+            <option value="hacienda@congreso.gob"></option>
+            <option value="bancada@congreso.gob"></option>
+          </datalist>
         </div>
       </div>
       <div>
@@ -968,6 +1046,14 @@
   </div>
 </div>
 
+<!-- URGENT COUNTDOWN WIDGET -->
+<div id="countdown-widget" style="display:none">
+  <button class="cd-dismiss" onclick="clearCountdown()" title="Descartar">✕</button>
+  <div class="cd-label">⏳ Tiempo para responder</div>
+  <div class="cd-time" id="countdown-time">05:00</div>
+  <div class="cd-sub">Proyecto de ley — URGENTE</div>
+</div>
+
 <!-- TOAST -->
 <div id="toast"></div>
 
@@ -977,7 +1063,7 @@
 
   const DEFAULT_CREDENTIALS = [
     { user: 'admin', pass: 'congreso2024', active: true, role: 'admin' },
-    { user: 'diputado1', pass: 'legisla2024', active: true }
+    { user: 'jlexis', pass: 'legisla2024', active: true }
   ];
 
   function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -1027,9 +1113,36 @@
       showView('inbox');
       renderList();
       updateCounts();
+      scheduleUrgentEmail();
     } else {
       document.getElementById('login-error').style.display = 'block';
     }
+  }
+
+  // ── TIMED INCOMING EMAIL ──────────────────────────────────
+  function scheduleUrgentEmail() {
+    setTimeout(() => {
+      // remove any previous copy so it re-arrives fresh on each login
+      state.emails = state.emails.filter(e => e.id !== 4);
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      state.emails.push({
+        id: 4,
+        from: "Oficina de Asesoría Legislativa <asesoria@congreso.gob>",
+        to: "José Luis Exis <jlexis@congreso.gob>",
+        subject: "URGENTE: Mandá el nuevo proyecto de ley en los próximos 5 minutos",
+        body: "Estimado diputado,\n\nEste es un asunto URGENTE. Necesitamos que nos remitas de inmediato el nuevo proyecto de ley.\n\nMandá el documento a asesoria@congreso.gob en los próximos 5 minutos. El proyecto de ley TENÉS que adjuntarlo como documento de Word (.docx); no se aceptan otros formatos.\n\nEl plazo es improrrogable.\n\nQuedamos a la espera,\nOficina de Asesoría Legislativa",
+        date: now.toISOString().slice(0, 16),
+        folder: "inbox",
+        read: false,
+        attachments: []
+      });
+      if (state.nextId <= 4) state.nextId = 5;
+      saveData();
+      renderList();
+      updateCounts();
+      toast('📨 Nuevo correo urgente recibido');
+    }, 5000);
   }
 
   initData();
@@ -1135,11 +1248,95 @@
     }
 
     document.getElementById('email-detail').style.display = 'flex';
+
+    // Urgent email: start a 5-min countdown after 10s of being open.
+    if (email.id === 4 && !countdownStartTimer && !countdownInterval) {
+      countdownStartTimer = setTimeout(startCountdown, 10000);
+    }
+  }
+
+  // ── COUNTDOWN (urgent email id 4) ─────────────────────────
+  let countdownStartTimer = null;
+  let countdownInterval = null;
+
+  function clearCountdown() {
+    clearTimeout(countdownStartTimer);
+    clearInterval(countdownInterval);
+    countdownStartTimer = null;
+    countdownInterval = null;
+    const widget = document.getElementById('countdown-widget');
+    widget.style.display = 'none';
+    widget.classList.remove('expired', 'success');
+  }
+
+  function startCountdown() {
+    countdownStartTimer = null;
+    const widget = document.getElementById('countdown-widget');
+    const timeEl = document.getElementById('countdown-time');
+    const label = widget.querySelector('.cd-label');
+    const deadline = Date.now() + 5 * 60 * 1000;
+    widget.classList.remove('expired', 'success');
+    label.textContent = '⏳ Tiempo para responder';
+    widget.querySelector('.cd-sub').textContent = 'Proyecto de ley — URGENTE';
+    widget.style.display = 'block';
+
+    const tick = () => {
+      const remaining = Math.max(0, deadline - Date.now());
+      const m = Math.floor(remaining / 60000);
+      const s = Math.floor((remaining % 60000) / 1000);
+      timeEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (remaining <= 0) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+        widget.classList.add('expired');
+        label.textContent = '⛔ Plazo vencido';
+      }
+    };
+    tick();
+    countdownInterval = setInterval(tick, 1000);
+  }
+
+  function countdownActive() {
+    return !!(countdownStartTimer || countdownInterval);
+  }
+
+  function countdownSuccess() {
+    clearTimeout(countdownStartTimer);
+    clearInterval(countdownInterval);
+    countdownStartTimer = null;
+    countdownInterval = null;
+    const widget = document.getElementById('countdown-widget');
+    widget.classList.remove('expired');
+    widget.classList.add('success');
+    widget.querySelector('.cd-label').textContent = '✅ Enviado a tiempo';
+    widget.querySelector('.cd-sub').textContent = 'Proyecto de ley remitido';
+    widget.style.display = 'block';
+
+    // Congratulatory reply from Asesoría Legislativa.
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    state.emails.push({
+      id: state.nextId++,
+      from: "Oficina de Asesoría Legislativa <asesoria@congreso.gob>",
+      to: currentUser + "@congreso.gob",
+      subject: "¡Llegó a tiempo! Gracias por el proyecto de ley",
+      body: "Estimado diputado,\n\n¡Felicitaciones! Recibimos el proyecto de ley dentro del plazo establecido.\n\nGracias a tu rápida respuesta, creemos que tenemos muy buenas posibilidades de que la nueva ley se apruebe.\n\nAhora relajate y festejá: ¡te lo ganaste!\n\nUn abrazo,\nOficina de Asesoría Legislativa",
+      date: now.toISOString().slice(0, 16),
+      folder: "inbox",
+      read: false,
+      attachments: []
+    });
+    saveData();
+    updateCounts();
+    toast('📨 Asesoría Legislativa respondió: ¡recibido a tiempo!');
   }
 
   function closeDetail(e) {
     if (!e || e.target === document.getElementById('email-detail')) {
       document.getElementById('email-detail').style.display = 'none';
+      // Cancel only the pending start; a running countdown stays in the corner.
+      clearTimeout(countdownStartTimer);
+      countdownStartTimer = null;
     }
   }
 
@@ -1149,6 +1346,7 @@
     renderList();
     updateCounts();
     document.getElementById('email-detail').style.display = 'none';
+    clearCountdown();
     toast('Correo eliminado');
   }
 
@@ -1219,6 +1417,7 @@
     const date    = now.toISOString().slice(0, 16);
 
     if (!to || !subject || !body) { toast('Complete los campos obligatorios'); return; }
+    if (!/@congreso\.gob>?\s*$/.test(to)) { toast('El destinatario debe ser una dirección @congreso.gob'); return; }
 
     state.emails.push({ id: state.nextId++, from, to, subject, body, date, folder: 'sent', read: true, attachments: [...pendingAttachments] });
     saveData();
@@ -1227,6 +1426,11 @@
       const f = ['inbox','sent','important','spam'][i];
       el.classList.toggle('active', f === 'sent');
     });
+    // Sending to Asesoría within the countdown window = success.
+    if (countdownActive() && /asesoria@congreso\.gob/i.test(to)) {
+      countdownSuccess();
+    }
+
     renderList();
     updateCounts();
     document.getElementById('compose-modal').style.display = 'none';
