@@ -1131,7 +1131,7 @@
         from: "Oficina de Asesoría Legislativa <asesoria@congreso.gob>",
         to: "José Luis Exis <jlexis@congreso.gob>",
         subject: "URGENTE: Mandá el nuevo proyecto de ley en los próximos 5 minutos",
-        body: "Estimado diputado,\n\nEste es un asunto URGENTE. Necesitamos que nos remitas de inmediato el nuevo proyecto de ley.\n\nMandá el documento a asesoria@congreso.gob en los próximos 5 minutos. El proyecto de ley TENÉS que adjuntarlo como documento de Word (.docx); no se aceptan otros formatos.\n\nEl plazo es improrrogable.\n\nQuedamos a la espera,\nOficina de Asesoría Legislativa",
+        body: "Estimado diputado,\n\nEste es un asunto URGENTE. Necesitamos que nos remitas de inmediato los documentos del proyecto de ley.\n\nMandá el correo a asesoria@congreso.gob en los próximos 5 minutos. DEBÉS adjuntar exactamente 2 archivos: la nueva ley y la ley anterior que reemplaza. Sin ambos archivos adjuntos el envío no se tomará como válido y el plazo seguirá corriendo.\n\nEl plazo es improrrogable.\n\nQuedamos a la espera,\nOficina de Asesoría Legislativa",
         date: now.toISOString().slice(0, 16),
         folder: "inbox",
         read: false,
@@ -1426,9 +1426,11 @@
       const f = ['inbox','sent','important','spam'][i];
       el.classList.toggle('active', f === 'sent');
     });
-    // Sending to Asesoría within the countdown window = success.
+    // Sending to Asesoría within the countdown window = success only with 2 attachments.
     if (countdownActive() && /asesoria@congreso\.gob/i.test(to)) {
-      countdownSuccess();
+      if (pendingAttachments.length >= 2) {
+        countdownSuccess();
+      }
     }
 
     renderList();
