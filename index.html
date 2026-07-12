@@ -1249,9 +1249,9 @@
 
     document.getElementById('email-detail').style.display = 'flex';
 
-    // Urgent email: start a 5-min countdown after 10s of being open.
+    // Urgent email: start a 5-min countdown after 3s of being open.
     if (email.id === 4 && !countdownFinished && !countdownStartTimer && !countdownInterval) {
-      countdownStartTimer = setTimeout(startCountdown, 10000);
+      countdownStartTimer = setTimeout(startCountdown, 3000);
     }
   }
 
