@@ -1131,7 +1131,7 @@
         from: "Oficina de Asesoría Legislativa <asesoria@congreso.gob>",
         to: "José Luis Exis <jlexis@congreso.gob>",
         subject: "URGENTE: Mandá el nuevo proyecto de ley en los próximos 5 minutos",
-        body: "Estimado diputado,\n\nEste es un asunto URGENTE. Necesitamos que nos remitas de inmediato los documentos del proyecto de ley.\n\nMandá el correo a asesoria@congreso.gob en los próximos 5 minutos. DEBÉS adjuntar exactamente 2 archivos: la nueva ley y la ley anterior que reemplaza. Sin ambos archivos adjuntos el envío no se tomará como válido y el plazo seguirá corriendo.\n\nEl plazo es improrrogable.\n\nQuedamos a la espera,\nOficina de Asesoría Legislativa",
+        body: "Estimado diputado,\n\nEste es un asunto URGENTE. Necesitamos que nos remitas de inmediato el documento del proyecto de ley.\n\nMandá el correo a asesoria@congreso.gob en los próximos 5 minutos. DEBÉS adjuntar el archivo de la nueva ley. Sin el archivo adjunto el envío no se tomará como válido y el plazo seguirá corriendo.\n\nEl plazo es improrrogable.\n\nQuedamos a la espera,\nOficina de Asesoría Legislativa",
         date: now.toISOString().slice(0, 16),
         folder: "inbox",
         read: false,
@@ -1250,7 +1250,7 @@
     document.getElementById('email-detail').style.display = 'flex';
 
     // Urgent email: start a 5-min countdown after 10s of being open.
-    if (email.id === 4 && !countdownStartTimer && !countdownInterval) {
+    if (email.id === 4 && !countdownFinished && !countdownStartTimer && !countdownInterval) {
       countdownStartTimer = setTimeout(startCountdown, 10000);
     }
   }
@@ -1258,12 +1258,14 @@
   // ── COUNTDOWN (urgent email id 4) ─────────────────────────
   let countdownStartTimer = null;
   let countdownInterval = null;
+  let countdownFinished = false;   // true once expired or sent on time — don't restart
 
   function clearCountdown() {
     clearTimeout(countdownStartTimer);
     clearInterval(countdownInterval);
     countdownStartTimer = null;
     countdownInterval = null;
+    countdownFinished = false;
     const widget = document.getElementById('countdown-widget');
     widget.style.display = 'none';
     widget.classList.remove('expired', 'success');
@@ -1288,6 +1290,7 @@
       if (remaining <= 0) {
         clearInterval(countdownInterval);
         countdownInterval = null;
+        countdownFinished = true;
         widget.classList.add('expired');
         label.textContent = '⛔ Plazo vencido';
       }
@@ -1305,6 +1308,7 @@
     clearInterval(countdownInterval);
     countdownStartTimer = null;
     countdownInterval = null;
+    countdownFinished = true;
     const widget = document.getElementById('countdown-widget');
     widget.classList.remove('expired');
     widget.classList.add('success');
@@ -1334,9 +1338,8 @@
   function closeDetail(e) {
     if (!e || e.target === document.getElementById('email-detail')) {
       document.getElementById('email-detail').style.display = 'none';
-      // Cancel only the pending start; a running countdown stays in the corner.
-      clearTimeout(countdownStartTimer);
-      countdownStartTimer = null;
+      // Once opened, the countdown keeps running even if the modal is closed,
+      // so replying from Compose still counts as on-time.
     }
   }
 
@@ -1426,9 +1429,9 @@
       const f = ['inbox','sent','important','spam'][i];
       el.classList.toggle('active', f === 'sent');
     });
-    // Sending to Asesoría within the countdown window = success only with 2 attachments.
+    // Sending to Asesoría within the countdown window = success with an attachment.
     if (countdownActive() && /asesoria@congreso\.gob/i.test(to)) {
-      if (pendingAttachments.length >= 2) {
+      if (pendingAttachments.length >= 1) {
         countdownSuccess();
       }
     }
